@@ -1,0 +1,5 @@
+index=_internal sourcetype=scheduler
+savedsearch_name="Potential SSH Brute Force Detection"
+earliest="11/28/2026:11:06:00" latest=now
+| table _time status result_count
+| sort - _time

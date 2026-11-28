@@ -1,0 +1,4 @@
+index=linux_auth "Failed password" earliest=-5m latest=now
+| rex "Failed password for (?:invalid user )?(?<username>\S+) from (?<src_ip>\S+)"
+| stats count as failed_attempts by src_ip username host
+| where failed_attempts >= 5

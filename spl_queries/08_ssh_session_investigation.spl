@@ -1,0 +1,4 @@
+index=linux_auth host=soc-splunk ("sshd" OR "sshd-session")
+("Accepted" OR "Failed password" OR "session opened" OR "session closed")
+| sort 0 _time
+| table _time _raw

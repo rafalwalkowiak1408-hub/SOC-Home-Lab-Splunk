@@ -1,0 +1,4 @@
+index=linux_auth ("Failed password" OR "Accepted password")
+| rex "(?<action>Failed|Accepted) password for (?:invalid user )?(?<username>\S+) from (?<src_ip>\S+)"
+| table _time action username src_ip host
+| sort - _time

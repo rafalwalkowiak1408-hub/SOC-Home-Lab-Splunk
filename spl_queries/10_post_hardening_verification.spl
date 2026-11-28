@@ -1,0 +1,5 @@
+index=linux_auth host=soc-splunk
+("Failed password" OR "maximum authentication attempts exceeded" OR "Accepted password")
+earliest="11/28/2026:11:04:00" latest=now
+| sort 0 _time
+| table _time _raw
